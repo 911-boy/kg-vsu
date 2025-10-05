@@ -1,11 +1,14 @@
 package test;
 import java.awt.*;
 
-public class Sun {
-    private int x;
-    private int y;
-    private int radius;
-    private Color color;
+/**
+ * Класс для отрисовки солнца
+ */
+public class Sun implements Drawable {
+    private final int x;
+    private final int y;
+    private final int radius;
+    private final Color color;
 
     public Sun(final int x, final int y, final int radius, final Color color) {
         this.x = x;
@@ -14,8 +17,9 @@ public class Sun {
         this.color = color;
     }
 
-    void draw(Graphics gr){
-        Graphics2D g = (Graphics2D) gr;
+    @Override
+    public void draw(Graphics graphics) {
+        Graphics2D g = (Graphics2D) graphics;
         g.setColor(this.color);
         g.fillOval(this.x - this.radius, this.y - this.radius, this.radius * 2, this.radius * 2);
         g.setColor(new Color(249,215,28, 70));

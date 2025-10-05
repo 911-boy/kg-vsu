@@ -1,10 +1,13 @@
 package test;
 import java.awt.*;
 
-public class Tree {
-    private int x;
-    private int y;
-    private int scale;
+/**
+ * Класс для отрисовки дерева
+ */
+public class Tree implements Drawable {
+    private final int x;
+    private final int y;
+    private final int scale;
 
     public Tree(final int x, final int y, final int scale) {
         this.x = x;
@@ -12,8 +15,9 @@ public class Tree {
         this.scale = scale;
     }
 
-    void draw(Graphics gr){
-        Graphics2D g = (Graphics2D) gr;
+    @Override
+    public void draw(Graphics graphics) {
+        Graphics2D g = (Graphics2D) graphics;
         // ствол
         g.setColor(new Color(101, 67, 33));
         g.fillRect(this.x, this.y - 40 * scale, 12 * scale, 40 * scale);

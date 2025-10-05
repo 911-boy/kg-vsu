@@ -1,12 +1,15 @@
 package test;
 import java.awt.*;
 
-public class Ground {
-    private int x;
-    private int y;
-    private int width;
-    private int height;
-    private Color color;
+/**
+ * Класс для отрисовки земли
+ */
+public class Ground implements Drawable {
+    private final int x;
+    private final int y;
+    private final int width;
+    private final int height;
+    private final Color color;
 
     public Ground(final int x, final int y, final int width, final int height, final Color color) {
         this.x = x;
@@ -16,8 +19,9 @@ public class Ground {
         this.color = color;
     }
 
-    void draw(Graphics gr){
-        Graphics2D g = (Graphics2D) gr;
+    @Override
+    public void draw(Graphics graphics) {
+        Graphics2D g = (Graphics2D) graphics;
         g.setColor(this.color);
         g.fillRect(this.x, this.y, this.width, this.height);
     }

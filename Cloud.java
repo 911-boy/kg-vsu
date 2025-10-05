@@ -1,12 +1,15 @@
 package test;
 import java.awt.*;
 
-public class Cloud {
+/**
+ * Класс для отрисовки облака
+ */
+public class Cloud implements Drawable, Movable {
     private int x;
-    private int y;
-    private int width;
-    private int height;
-    private Color color;
+    private final int y;
+    private final int width;
+    private final int height;
+    private final Color color;
 
     public Cloud(final int x, final int y, final int width, final int height, final Color color) {
         this.x = x;
@@ -16,16 +19,19 @@ public class Cloud {
         this.color = color;
     }
 
-    public void move(int dx){
+    @Override
+    public void move(int dx) {
         this.x += dx;
     }
 
-    public int getX(){
+    @Override
+    public int getX() {
         return this.x;
     }
 
-    void draw(Graphics gr){
-        Graphics2D g = (Graphics2D) gr;
+    @Override
+    public void draw(Graphics graphics) {
+        Graphics2D g = (Graphics2D) graphics;
         g.setColor(this.color);
         g.fillOval(this.x, this.y, this.width, this.height);
         g.fillOval(this.x - this.width/3, this.y + this.height/6, this.width/2, this.height/2);

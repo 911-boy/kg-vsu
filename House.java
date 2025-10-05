@@ -1,11 +1,14 @@
 package test;
 import java.awt.*;
 
-public class House {
-    private int x;
-    private int y;
-    private int width;
-    private int height;
+/**
+ * Класс для отрисовки дома
+ */
+public class House implements Drawable {
+    private final int x;
+    private final int y;
+    private final int width;
+    private final int height;
 
     public House(final int x, final int y, final int width, final int height) {
         this.x = x;
@@ -14,8 +17,9 @@ public class House {
         this.height = height;
     }
 
-    void draw(Graphics gr){
-        Graphics2D g = (Graphics2D) gr;
+    @Override
+    public void draw(Graphics graphics) {
+        Graphics2D g = (Graphics2D) graphics;
         // Корпус дома
         g.setColor(new Color(210, 180, 140));
         g.fillRect(this.x, this.y, this.width, this.height);
@@ -67,6 +71,3 @@ public class House {
         }
     }
 }
-
-
-
